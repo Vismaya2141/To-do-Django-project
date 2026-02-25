@@ -1,0 +1,116 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="row">
+    <!-- Pending Tasks -->
+    <div class="col-md-6 mb-4">
+        <h3 class="section-title">
+            <i class="bi bi-hourglass-split"></i> Pending Tasks ({{ pending_tasks|length }})
+        </h3>
+        
+        {% if pending_tasks %}
+            <div class="d-flex flex-column gap-3">
+                {% for task in pending_tasks %}
+                    <div class="card task-item">
+                        <div class="card-body">
+                            <div class="d-flex justify-content-between align-items-start">
+                                <div class="flex-grow-1">
+                                    <h5 class="card-title task-title">{{ task.title }}</h5>
+                                    {% if task.description %}
+                                        <p class="card-text text-muted small">{{ task.description }}</p>
+                                    {% endif %}
+                                    <small class="text-muted">
+                                        <i class="bi bi-calendar"></i> {{ task.created_date|date:"M d, Y" }}
+                                        {% if task.due_date %}
+                                            <span class="ms-2">
+                                                <i class="bi bi-clock"></i> Due: {{ task.due_date|date:"M d, Y" }}
+                                            </span>
+                                        {% endif %}
+                                    </small>
+                                </div>
+                                <div class="d-flex gap-2">
+                                    <a href="{% url 'tasks:task-toggle' task.pk %}" 
+                                       class="btn btn-success btn-action" 
+                                       title="Mark as Complete">
+                                        <i class="bi bi-check"></i>
+                                    </a>
+                                    <a href="{% url 'tasks:task-update' task.pk %}" 
+                                       class="btn btn-warning btn-action" 
+                                       title="Edit">
+                                        <i class="bi bi-pencil"></i>
+                                    </a>
+                                    <a href="{% url 'tasks:task-delete' task.pk %}" 
+                                       class="btn btn-danger btn-action" 
+                                       title="Delete">
+                                        <i class="bi bi-trash"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <div class="card">
+                <div class="card-body empty-state">
+                    <i class="bi bi-inbox"></i>
+                    <p>No pending tasks. Add one!</p>
+                </div>
+            </div>
+        {% endif %}
+    </div>
+    
+    <!-- Completed Tasks -->
+    <div class="col-md-6 mb-4">
+        <h3 class="section-title">
+            <i class="bi bi-check-circle"></i> Completed Tasks ({{ completed_tasks|length }})
+        </h3>
+        
+        {% if completed_tasks %}
+            <div class="d-flex flex-column gap-3">
+                {% for task in completed_tasks %}
+                    <div class="card task-item completed">
+                        <div class="card-body">
+                            <div class="d-flex justify-content-between align-items-start">
+                                <div class="flex-grow-1">
+                                    <h5 class="card-title task-title">{{ task.title }}</h5>
+                                    {% if task.description %}
+                                        <p class="card-text text-muted small">{{ task.description }}</p>
+                                    {% endif %}
+                                    <small class="text-muted">
+                                        <i class="bi bi-calendar-check"></i> {{ task.created_date|date:"M d, Y" }}
+                                    </small>
+                                </div>
+                                <div class="d-flex gap-2">
+                                    <a href="{% url 'tasks:task-toggle' task.pk %}" 
+                                       class="btn btn-secondary btn-action" 
+                                       title="Mark as Incomplete">
+                                        <i class="bi bi-arrow-counterclockwise"></i>
+                                    </a>
+                                    <a href="{% url 'tasks:task-update' task.pk %}" 
+                                       class="btn btn-warning btn-action" 
+                                       title="Edit">
+                                        <i class="bi bi-pencil"></i>
+                                    </a>
+                                    <a href="{% url 'tasks:task-delete' task.pk %}" 
+                                       class="btn btn-danger btn-action" 
+                                       title="Delete">
+                                        <i class="bi bi-trash"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <div class="card">
+                <div class="card-body empty-state">
+                    <i class="bi bi-check2-all"></i>
+                    <p>No completed tasks yet.</p>
+                </div>
+            </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}
